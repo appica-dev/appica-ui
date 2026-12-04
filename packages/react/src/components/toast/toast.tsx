@@ -199,7 +199,7 @@ function Toast({
       swipeDirection={swipeDirection ?? swipeDirectionByPosition[position]}
       className={cn(
         'group/toast',
-        'border-border-overlay bg-background text-foreground rounded-xl border p-4 text-sm backdrop-blur-xl',
+        'border-border-overlay bg-background text-foreground rounded-xl border p-4 text-sm',
         isBottom ? 'shadow-[0_-8px_16px_-4px_var(--shadow-color)]' : 'shadow-lg',
         'grid items-start gap-x-0 gap-y-2',
         'has-data-[slot=toast-icon]:gap-x-3',

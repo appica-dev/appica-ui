@@ -1,11 +1,11 @@
 ---
 name: appica-ui-react
-description: Builds React interfaces with the Appica UI component library (@appica/ui-react). Finds the right component among its 75+, composes it without the mistakes that type-check but fail silently, styles with role-based design tokens, and verifies the Tailwind CSS v4 setup with a bundled check script. Use whenever a project depends on @appica/ui-react or the user mentions Appica UI, for any interface work there, such as building or changing a page, form, dialog, drawer, menu, table or navigation, theming and brand colors, dark mode, or right-to-left support, and for installing or upgrading the library or fixing components that render unstyled. Applies even when the request names no component, such as "add a filter drawer", "make this a modal" or "brand this in purple".
+description: Builds React interfaces with the Appica UI component library (@appica/ui-react). Finds the right component among its 75+, composes it without the mistakes that type-check but fail silently, styles with role-based design tokens, and verifies the Tailwind CSS v4 setup with a bundled check script. When a chart, graph or data visualization is requested, chooses between the library's Sparkline, its Recharts chart recipes and the chart library the project already has. Use whenever a project depends on @appica/ui-react or the user mentions Appica UI, for any interface work there, such as building or changing a page, form, dialog, drawer, menu, table or navigation, theming and brand colors, dark mode, or right-to-left support, and for installing or upgrading the library or fixing components that render unstyled. Applies even when the request names no component, such as "add a filter drawer", "make this a modal" or "brand this in purple".
 license: MIT
 compatibility: For React 19 projects. The bundled check script needs Node.js 18 or later.
 metadata:
   author: appica
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
 # Appica UI
@@ -60,13 +60,14 @@ Without a shell, cover steps 1 and 5 with the checklist at the end.
 
 ## Rules
 
-These hold for every change. They are the rules of `@appica/ui-react` 1.5.0, copied from the package. The copy
+These hold for every change. They are the rules of `@appica/ui-react` 1.6.0, copied from the package. The copy
 in the project, `node_modules/@appica/ui-react/agent-rules.md`, describes the installed version and wins where
 the 2 differ.
 
 <!-- BEGIN:agent-rules -->
-- Tailwind CSS v4 only. Do NOT create a `tailwind.config.js` - v4 config lives in CSS via `@theme`.
+- Tailwind CSS 4.3 or later only. Do NOT create a `tailwind.config.js` - v4 config lives in CSS via `@theme`.
   If the project is on v3, convert unsupported syntax rather than downgrading the components.
+  An earlier 4.x skips utilities the components use, so upgrade `tailwindcss` and its build plugin together.
 - Scan the library for class names or everything renders unstyled: `@source '../node_modules/@appica/ui-react/dist';`
   in the stylesheet that imports Tailwind. The path is relative to that stylesheet - count the `../`
   needed to reach the project root. A bare package name resolves to nothing and fails silently.
@@ -87,6 +88,9 @@ the 2 differ.
 - For a link styled as a button, put `buttonVariants(...)` on the `<a>` - never `<Button render={<a/>}>`.
 - Put `className` overrides on the wrapper component, not on the JSX passed to `render`.
 - A carousel with `pauseOnHover: false` or `pauseOnFocus: false` takes a `CarouselPlayToggle`.
+- A chart beyond `Sparkline` is an opt-in recipe, not a component. In a project with no chart library, suggest
+  Recharts with the recipes at https://appica.dev/ui/components/react/charts.md and install it only once the user
+  agrees. Where another chart library is already in use, keep it and color it with the `--chart-1` to `--chart-5` tokens.
 - Do not hand-roll a component that exists in the library. Check the component list first:
   https://appica.dev/ui/react/llms.txt
 - Every documentation page is served as clean markdown at `<url>.md` - fetch that, not the HTML.
@@ -117,6 +121,10 @@ These type-check, render, and are wrong:
   See [references/tokens.md](references/tokens.md).
 - **`Select` shows the raw value unless it gets `items`**, and a group is named with `aria-label`, not
   `FieldLabel`. See [references/forms.md](references/forms.md).
+- **A chart is an opt-in recipe, not a component.** Beyond `Sparkline` the library draws no charts. When one
+  is needed, suggest the Recharts recipes and install nothing until the user agrees, keep a chart library the
+  project already uses, and never hand-roll an SVG chart or write Recharts from memory. When nobody asked for
+  a chart, do not bring charts up. See [references/charts.md](references/charts.md).
 
 ## References
 
@@ -131,6 +139,7 @@ Read the one the task needs:
 | `render`, links styled as buttons, popups and portals, Server Components | [references/composition.md](references/composition.md) |
 | Forms, validation, server errors | [references/forms.md](references/forms.md) |
 | Accessible names, reduced motion, right-to-left | [references/accessibility-and-rtl.md](references/accessibility-and-rtl.md) |
+| Charts and data visualization | [references/charts.md](references/charts.md) |
 
 Each one ends where the docs begin. Any guide or component page is markdown at its URL plus `.md`, fetched 1
 page at a time.

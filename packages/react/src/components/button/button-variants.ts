@@ -7,7 +7,7 @@ const backgroundLayer = [
   'before:inset-0',
   'before:-z-1',
   'before:rounded-[inherit]',
-  'before:transition-[opacity,background-color,border-color]',
+  'before:transition-[opacity,background-color,border-color,backdrop-filter]',
   'before:duration-300',
   'motion-reduce:before:transition-none',
 ]
@@ -31,11 +31,11 @@ const buttonVariants = cva(
         ),
         soft: cn(
           backgroundLayer,
-          'text-foreground-emphasis hover:text-foreground-intense before:bg-background-muted hover:before:bg-background-subtle hover:before:border-border data-popup-open:text-foreground-intense data-pressed:text-foreground-intense data-popup-open:before:bg-background-subtle data-pressed:before:bg-background-subtle data-popup-open:before:border-border data-pressed:before:border-border outline-ring before:border before:border-transparent before:backdrop-blur-md',
+          'text-foreground-emphasis hover:text-foreground-intense before:bg-background-muted hover:before:bg-background-subtle hover:before:border-border hover:before:backdrop-blur-md data-popup-open:text-foreground-intense data-pressed:text-foreground-intense data-popup-open:before:bg-background-subtle data-pressed:before:bg-background-subtle data-popup-open:before:border-border data-pressed:before:border-border data-popup-open:before:backdrop-blur-md data-pressed:before:backdrop-blur-md outline-ring before:border before:border-transparent',
         ),
         outline: cn(
           backgroundLayer,
-          'bg-background text-foreground-emphasis hover:text-foreground-intense before:bg-background before:border-border hover:before:bg-background-subtle hover:before:border-border-strong data-popup-open:text-foreground-intense data-pressed:text-foreground-intense data-popup-open:before:bg-background-subtle data-pressed:before:bg-background-subtle data-popup-open:before:border-border-strong data-pressed:before:border-border-strong outline-ring before:border before:backdrop-blur-md',
+          'bg-background text-foreground-emphasis hover:text-foreground-intense before:bg-background before:border-border hover:before:bg-background-subtle hover:before:border-border-strong data-popup-open:text-foreground-intense data-pressed:text-foreground-intense data-popup-open:before:bg-background-subtle data-pressed:before:bg-background-subtle data-popup-open:before:border-border-strong data-pressed:before:border-border-strong outline-ring before:border',
         ),
         ghost: cn(
           backgroundLayer,

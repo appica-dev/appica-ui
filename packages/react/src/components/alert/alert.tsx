@@ -9,7 +9,7 @@ import { useDismissible } from '../../hooks/use-dismissible'
 
 const alertVariants = cva(
   cn(
-    'group/alert relative rounded-xl border p-5 text-foreground backdrop-blur-xl',
+    'group/alert relative rounded-xl border p-5 text-foreground',
     'grid w-full items-start',
     "[grid-template-columns:auto_1fr_auto] [grid-template-areas:'icon_title_close'_'._description_.'_'._actions_actions']",
     '@min-[460px]:data-[layout=inline]:items-center',
@@ -20,12 +20,12 @@ const alertVariants = cva(
     variants: {
       variant: {
         default: 'bg-background border-border',
-        primary: 'bg-primary-subtle border-primary-soft',
-        secondary: 'bg-secondary-subtle border-secondary-soft',
-        error: 'bg-error-subtle border-error-soft',
-        success: 'bg-success-subtle border-success-soft',
-        warning: 'bg-warning-subtle border-warning-soft',
-        info: 'bg-info-subtle border-info-soft',
+        primary: 'bg-primary-subtle border-primary-soft backdrop-blur-xl',
+        secondary: 'bg-secondary-subtle border-secondary-soft backdrop-blur-xl',
+        error: 'bg-error-subtle border-error-soft backdrop-blur-xl',
+        success: 'bg-success-subtle border-success-soft backdrop-blur-xl',
+        warning: 'bg-warning-subtle border-warning-soft backdrop-blur-xl',
+        info: 'bg-info-subtle border-info-soft backdrop-blur-xl',
       },
     },
     defaultVariants: { variant: 'default' },

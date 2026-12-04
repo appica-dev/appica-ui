@@ -23,8 +23,9 @@
   length is a direct cost to every consumer.
 -->
 
-- Tailwind CSS v4 only. Do NOT create a `tailwind.config.js` - v4 config lives in CSS via `@theme`.
+- Tailwind CSS 4.3 or later only. Do NOT create a `tailwind.config.js` - v4 config lives in CSS via `@theme`.
   If the project is on v3, convert unsupported syntax rather than downgrading the components.
+  An earlier 4.x skips utilities the components use, so upgrade `tailwindcss` and its build plugin together.
 - Scan the library for class names or everything renders unstyled: `@source '../node_modules/@appica/ui-react/dist';`
   in the stylesheet that imports Tailwind. The path is relative to that stylesheet - count the `../`
   needed to reach the project root. A bare package name resolves to nothing and fails silently.
@@ -45,6 +46,9 @@
 - For a link styled as a button, put `buttonVariants(...)` on the `<a>` - never `<Button render={<a/>}>`.
 - Put `className` overrides on the wrapper component, not on the JSX passed to `render`.
 - A carousel with `pauseOnHover: false` or `pauseOnFocus: false` takes a `CarouselPlayToggle`.
+- A chart beyond `Sparkline` is an opt-in recipe, not a component. In a project with no chart library, suggest
+  Recharts with the recipes at https://appica.dev/ui/components/react/charts.md and install it only once the user
+  agrees. Where another chart library is already in use, keep it and color it with the `--chart-1` to `--chart-5` tokens.
 - Do not hand-roll a component that exists in the library. Check the component list first:
   https://appica.dev/ui/react/llms.txt
 - Every documentation page is served as clean markdown at `<url>.md` - fetch that, not the HTML.

@@ -67,7 +67,8 @@ state. Where a surface has to hide what is behind it, such as a sticky bar, use 
 ## Accents
 
 6 families share 1 scale, so they are interchangeable by intent. `primary` and `secondary` carry the brand.
-`error`, `success`, `warning` and `info` carry status, and are not for decoration.
+`error`, `success`, `warning` and `info` carry status, and also work as plain accents: a chart series, a tag, a
+decorative tint.
 
 | Step | Role |
 | --- | --- |
@@ -79,6 +80,10 @@ state. Where a surface has to hide what is behind it, such as a sticky bar, use 
 | `*-emphasis` | The vivid value, for an icon or a word on a neutral or tinted surface |
 | `*-intense` | The boldest value |
 | `*-foreground` | Text and icons on a solid step of the same family |
+
+Chart series take `chart-1` to `chart-5`, in that order (`var(--chart-1)`, `fill-chart-1`). They are the
+`-strong` step of secondary, success, warning, info and error in light mode and the `-emphasis` step in dark.
+The rules for using them are in [charts.md](charts.md).
 
 `primary` has no `-emphasis` or `-intense` step, and its default values are achromatic: near-black in light
 mode and white in dark. Giving it a color changes the whole family, see [theming.md](theming.md).

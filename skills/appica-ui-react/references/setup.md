@@ -21,11 +21,13 @@ Full text: `https://appica.dev/ui/docs/react/installation.md`.
 
 - **React 19 or later.** Components use `ref` as a prop, with no `forwardRef` shims. On React 18, upgrading is
   the first step, and it is the user's call: say so before doing it.
-- **Tailwind CSS v4, already compiling.** The library ships class names for the project's own Tailwind to
-  compile. `tailwindcss` and its build plugin (`@tailwindcss/vite` for Vite, `@tailwindcss/postcss` for Next.js
-  and PostCSS) have to be working first: a utility on one of the project's own elements should take effect.
-  On Tailwind v3, upgrade the project (`npx @tailwindcss/upgrade`) instead of downgrading the components. With
-  no Tailwind at all, see [Without Tailwind](#without-tailwind).
+- **Tailwind CSS 4.3 or later, already compiling.** The library ships class names for the project's own
+  Tailwind to compile. `tailwindcss` and its build plugin (`@tailwindcss/vite` for Vite, `@tailwindcss/postcss`
+  for Next.js and PostCSS) have to be working first: a utility on one of the project's own elements should take
+  effect. Earlier 4.x releases compile the components without an error but skip utilities they use. The build
+  plugin pins its own `tailwindcss`, so upgrade both together. On Tailwind v3, upgrade the project
+  (`npx @tailwindcss/upgrade`) instead of downgrading the components. With no Tailwind at all, see
+  [Without Tailwind](#without-tailwind).
 
 ## Install
 

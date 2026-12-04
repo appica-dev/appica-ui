@@ -1,6 +1,6 @@
 # Appica UI component catalog
 
-Covers `@appica/ui-react` 1.5.0. Every public entry point, grouped by job.
+Covers `@appica/ui-react` 1.6.0. Every public entry point, grouped by job.
 
 - **Import** from `@appica/ui-react/<Import>`, 1 entry point per import statement.
 - **Exports** is generated from the package, so a name missing from it does not exist. The parts resemble
@@ -77,9 +77,13 @@ Covers `@appica/ui-react` 1.5.0. Every public entry point, grouped by job.
 | `sparkline` | Sparkline, SparklineChart, SparklineValue, SparklineLabel | A compact inline chart for a trend. The only chart in the library. |
 | `table` | Table, TableCaption, TableHeader, TableBody, TableRow, TableHead, TableCell | A styled table for rows of data. |
 | `thumbnail` | Thumbnail | A small preview tile for an image or icon, with a fallback. |
+| `timeline` | Timeline, TimelineItem, TimelineIndicator, TimelineContent, TimelineTitle, TimelineDescription, TimelineTime | Events or steps along a line, vertical or horizontal: an activity feed, an order tracker, numbered steps. |
 
 Sorting, filtering, selection and pagination are not a component. They are `table` wired to TanStack Table by
 the Data Table recipe: `https://appica.dev/ui/components/react/data-table.md`.
+
+A chart larger than a sparkline is not a component either. It is a Recharts recipe, and opt-in: read
+[charts.md](charts.md) before suggesting or building one.
 
 ## Decoration and effects
 
@@ -183,7 +187,8 @@ Docs for these are at `https://appica.dev/ui/docs/react/<last segment>.md`, for 
 | a data grid | `table` with the Data Table recipe |
 | resizable panes | `splitter` |
 | expandable sections | `accordion` for a set, `collapsible` for 1 |
-| a chart | `sparkline` for a trend. For anything larger bring a chart library and color it with tokens |
+| an activity feed, an order history, a tracker, the steps of a flow | `timeline`, with a status on each step for progress |
+| a chart, a graph | `sparkline` for a trend in a tile or a row. For a larger chart, the Recharts recipes: see [charts.md](charts.md) |
 
 ## Names that are not components
 
@@ -207,4 +212,6 @@ No entry point has these names. Importing one fails.
 | `data-table` | `table` with the Data Table recipe |
 | `icons`, `icon` | the separate `@appica/icons-react` package |
 | `utils`, `cn` | your own class helper. A `className` you pass to a component is already merged with its own |
-| `stepper`, `timeline`, `tree`, `chart`, `file-upload` | what is in the catalog. The library has no such component |
+| `chart`, `charts`, `graph` | `sparkline` for a small trend, or the chart recipes in [charts.md](charts.md) for a larger chart |
+| `stepper`, `steps`, `activity-feed` | `timeline`. Your own state drives a multi-step flow |
+| `tree`, `file-upload` | what is in the catalog. The library has no such component |

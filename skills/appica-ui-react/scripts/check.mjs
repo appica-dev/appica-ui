@@ -128,6 +128,16 @@ function locate(text, index) {
 const stripCssComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' '))
 
 const major = (version) => Number.parseInt(String(version).replace(/^[^\d]*/, ''), 10)
+const minor = (version) =>
+  Number.parseInt(
+    String(version)
+      .replace(/^[^\d]*/, '')
+      .split('.')[1],
+    10,
+  ) || 0
+
+/** Tailwind CSS before 4.3 compiles the components without error but skips utilities they use. */
+const isTailwindBelow43 = (version) => major(version) < 4 || (major(version) === 4 && minor(version) < 3)
 
 // ── The skill's own catalog ────────────────────────────────────────────────
 
@@ -268,10 +278,26 @@ function checkSetup(root, catalog) {
 
   const tailwind = findPackage(root, 'tailwindcss')
   if (tailwind && major(tailwind.pkg.version) < 4) {
-    add('error', `tailwindcss ${tailwind.pkg.version} is installed. Appica UI needs Tailwind CSS v4.`, [
+    add('error', `tailwindcss ${tailwind.pkg.version} is installed. Appica UI needs Tailwind CSS 4.3 or later.`, [
       'Upgrade the project to v4 (npx @tailwindcss/upgrade) instead of downgrading the components.',
     ])
+  } else if (tailwind && isTailwindBelow43(tailwind.pkg.version)) {
+    add('error', `tailwindcss ${tailwind.pkg.version} is installed. Appica UI needs Tailwind CSS 4.3 or later.`, [
+      'Earlier 4.x releases skip utilities the components use, with no error. Upgrade tailwindcss and its build plugin together.',
+    ])
   } else if (tailwind) add('ok', `tailwindcss ${tailwind.pkg.version}`)
+
+  // Each build plugin pins its own tailwindcss, which is the compiler that runs.
+  for (const name of ['@tailwindcss/vite', '@tailwindcss/postcss', '@tailwindcss/cli', '@tailwindcss/webpack']) {
+    const plugin = findPackage(root, name)
+    if (plugin && isTailwindBelow43(plugin.pkg.version)) {
+      add(
+        'error',
+        `${name} ${plugin.pkg.version} is installed. It compiles with its own Tailwind ${plugin.pkg.version}, and Appica UI needs 4.3 or later.`,
+        ['Upgrade it to the same version as tailwindcss.'],
+      )
+    }
+  }
 
   if (tailwind && major(tailwind.pkg.version) >= 4) {
     const config = ['js', 'ts', 'cjs', 'mjs']
@@ -351,7 +377,7 @@ function checkSetup(root, catalog) {
     if (!tailwind)
       add(
         'error',
-        'styles.css is imported but tailwindcss is not installed. Install Tailwind CSS v4, or import the prebuilt stylesheet instead (references/setup.md).',
+        'styles.css is imported but tailwindcss is not installed. Install Tailwind CSS 4.3 or later, or import the prebuilt stylesheet instead (references/setup.md).',
       )
 
     // From the release that registers its own @source, a consumer needs no directive at all.

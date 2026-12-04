@@ -7,6 +7,22 @@ version alongside the package.
 
 The library follows [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.6.0 - 2026-12-04
+
+A Timeline component, chart color tokens for the new chart recipes, no backdrop blur behind opaque surfaces, and a Tailwind CSS 4.3 minimum.
+
+### Added
+
+- **[Timeline](https://appica.dev/ui/components/react/timeline)** - Events or steps along a line, vertical or horizontal, for activity feeds, progress trackers and numbered steps.
+- **[Chart tokens](https://appica.dev/ui/components/react/charts#colors)** - `--chart-1` to `--chart-5` color up to 5 chart series in a fixed order, with `bg-chart-*` and `fill-chart-*` utilities.
+
+### Improved
+
+- **[Tailwind CSS 4.3 or later](https://appica.dev/ui/docs/react/installation#prerequisites)** - The `tailwindcss` peer range is now `^4.3.0`, because earlier 4.x releases skip utilities the components use.
+- **[Agent skill](https://appica.dev/ui/docs/react/skill)** - Knows the chart recipes, and its setup check flags a Tailwind or build plugin older than 4.3.
+- **Backdrop blur** - Outline Button and Badge, Toast and the default Alert drop a blur that sat behind an opaque fill, and soft Button and Badge blur only while hovered, pressed or open.
+- **Dependencies** - tailwind-merge 3.7.3.
+
 ## 1.5.0 - 2026-11-21
 
 New Command Palette and Splitter components, a Toc highlight, a translucent `background-soft` token, and a Carousel autoplay fix.

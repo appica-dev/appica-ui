@@ -15,9 +15,9 @@ A modern React component library - 75+ accessible, themeable components built on
 | ------------ | -------- |
 | React        | `>= 19`  |
 | React DOM    | `>= 19`  |
-| Tailwind CSS | `>= 4.0` |
+| Tailwind CSS | `>= 4.3` |
 
-React 19 is a hard requirement - components use the modern ref-as-prop API with no `forwardRef` shims. Tailwind v4 must be set up and compiling in your project first; Appica UI relies on your project's Tailwind to compile the component styles.
+React 19 is a hard requirement - components use the modern ref-as-prop API with no `forwardRef` shims. Tailwind 4.3 or later must be set up and compiling in your project first; Appica UI relies on your project's Tailwind to compile the component styles, and earlier 4.x releases skip utilities the components use.
 
 ## Installation
 

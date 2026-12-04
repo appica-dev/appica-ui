@@ -104,6 +104,12 @@
   --color-info-intense: var(--info-intense);
   --color-info-foreground: var(--info-foreground);
 
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
   --color-ring: var(--focus-ring);
   --color-ring-input: var(--focus-ring-input);
   --color-ring-primary: var(--focus-ring-primary);
@@ -256,6 +262,13 @@
   --info-intense: oklch(0.588 0.158 241.966);
   --info-foreground: oklch(0.13 0.028 261.692);
 
+  /* Chart series, in their fixed order. They point at the accent families, so a recolored family recolors its series. */
+  --chart-1: var(--secondary-strong);
+  --chart-2: var(--success-strong);
+  --chart-3: var(--warning-strong);
+  --chart-4: var(--info-strong);
+  --chart-5: var(--error-strong);
+
   --font-sans:
     ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
@@ -368,6 +381,12 @@
   --info-emphasis: oklch(0.685 0.169 237.323);
   --info-intense: oklch(0.588 0.158 241.966);
   --info-foreground: oklch(0.13 0.028 261.692);
+
+  --chart-1: var(--secondary-emphasis);
+  --chart-2: var(--success-emphasis);
+  --chart-3: var(--warning-emphasis);
+  --chart-4: var(--info-emphasis);
+  --chart-5: var(--error-emphasis);
 
   --focus-ring: oklch(0.373 0.034 259.733);
   --focus-ring-input: oklch(0.278 0.033 256.848);

@@ -164,6 +164,26 @@ test('React 18 and Tailwind 3 are errors', () => {
   assert.match(out, /tailwindcss 3\.4\.17 is installed/)
 })
 
+test('Tailwind 4.0 to 4.2 is an error', () => {
+  const { code, out } = check(project({ tailwind: '4.2.4' }))
+  assert.equal(code, 1)
+  assert.match(out, /tailwindcss 4\.2\.4 is installed\. Appica UI needs Tailwind CSS 4\.3 or later/)
+})
+
+test('a build plugin older than 4.3 is an error even with a current tailwindcss', () => {
+  const plugin = JSON.stringify({ name: '@tailwindcss/vite', version: '4.1.18' })
+  const { code, out } = check(project({ files: { 'node_modules/@tailwindcss/vite/package.json': plugin } }))
+  assert.equal(code, 1)
+  assert.match(out, /@tailwindcss\/vite 4\.1\.18 is installed\. It compiles with its own Tailwind 4\.1\.18/)
+  assert.match(out, /tailwindcss 4\.3\.5/)
+})
+
+test('a current build plugin passes', () => {
+  const plugin = JSON.stringify({ name: '@tailwindcss/vite', version: '4.3.5' })
+  const { code, out } = check(project({ files: { 'node_modules/@tailwindcss/vite/package.json': plugin } }))
+  assert.equal(code, 0, out)
+})
+
 test('a client-rendered app is warned when the theme script is missing', () => {
   const provider = "import { ThemeProvider } from '@appica/ui-react/providers/theme-provider'\n"
   const spa = '<html><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>'
