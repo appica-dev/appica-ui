@@ -6,7 +6,7 @@ role (`var(--foreground-muted)`). Each has a light and a dark value, so a token-
 with no `dark:` classes.
 
 The list for the installed version is the `@theme inline` block of `node_modules/@appica/ui-react/styles.css`.
-Full text: `https://appica.dev/ui/docs/react/colors.md`.
+Full text: `https://appica.dev/ui/docs/colors.md`.
 
 ## Contents
 

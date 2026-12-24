@@ -5,7 +5,7 @@ license: MIT
 compatibility: For React 19 projects. The bundled check script needs Node.js 18 or later.
 metadata:
   author: appica
-  version: "1.6.0"
+  version: "1.7.0"
 ---
 
 # Appica UI
@@ -37,7 +37,7 @@ File paths in this skill are relative to the skill's own directory.
    `autocomplete` or `dropdown-menu`, depending on what it picks.
 
 3. **Read how it works** before using a component for the first time. Fetch its docs page,
-   `https://appica.dev/ui/components/react/<name>.md`: about 8 KB of markdown with the parts, the props and
+   `https://appica.dev/ui/components/<name>.md`: about 8 KB of markdown with the parts, the props and
    examples. Guessing a prop costs more than the fetch. When the page is out of reach, comes back as a summary
    instead of the page, or describes something the installed version lacks, the package is the reference. In
    `node_modules/@appica/ui-react`, `dist/components/<name>/<name>.d.ts` has every export with its prop docs,
@@ -60,7 +60,7 @@ Without a shell, cover steps 1 and 5 with the checklist at the end.
 
 ## Rules
 
-These hold for every change. They are the rules of `@appica/ui-react` 1.6.0, copied from the package. The copy
+These hold for every change. They are the rules of `@appica/ui-react` 1.7.0, copied from the package. The copy
 in the project, `node_modules/@appica/ui-react/agent-rules.md`, describes the installed version and wins where
 the 2 differ.
 
@@ -76,7 +76,7 @@ the 2 differ.
   `import { Button } from '@appica/ui-react/button'`.
 - Never write hex colors, px radii, or duration literals. Use the role-based tokens:
   `bg-background-muted`, `text-foreground-intense`, `border-border-strong`, `var(--radius-md)`.
-  Full list: https://appica.dev/ui/docs/react/colors.md
+  Full list: https://appica.dev/ui/docs/colors.md
 - `bg-background-soft` is translucent in light and dark mode, and `bg-background-subtle` in dark mode. Where content
   shows through either, pair it with a `backdrop-blur-*` on the same element and state. Where it must hide what's
   behind, use an opaque token (`bg-background`, `bg-background-muted`).
@@ -89,10 +89,10 @@ the 2 differ.
 - Put `className` overrides on the wrapper component, not on the JSX passed to `render`.
 - A carousel with `pauseOnHover: false` or `pauseOnFocus: false` takes a `CarouselPlayToggle`.
 - A chart beyond `Sparkline` is an opt-in recipe, not a component. In a project with no chart library, suggest
-  Recharts with the recipes at https://appica.dev/ui/components/react/charts.md and install it only once the user
+  Recharts with the recipes at https://appica.dev/ui/components/charts.md and install it only once the user
   agrees. Where another chart library is already in use, keep it and color it with the `--chart-1` to `--chart-5` tokens.
 - Do not hand-roll a component that exists in the library. Check the component list first:
-  https://appica.dev/ui/react/llms.txt
+  https://appica.dev/ui/llms.txt
 - Every documentation page is served as clean markdown at `<url>.md` - fetch that, not the HTML.
 <!-- END:agent-rules -->
 
@@ -147,8 +147,8 @@ page at a time.
 ## Icons and flags
 
 `@appica/icons-react` and `@appica/country-flags-react` are separate, optional packages, imported from the
-package root. Their guides: `https://appica.dev/ui/icons/react.md` and
-`https://appica.dev/ui/country-flags/react.md`. To find an icon by meaning, fetch
+package root. Their guides: `https://appica.dev/ui/icons.md` and
+`https://appica.dev/ui/country-flags.md`. To find an icon by meaning, fetch
 `https://appica.dev/ui/icons/search.md?q=<word>`. Offline, the installed package has 1 file per icon, named
 after it: `node_modules/@appica/icons-react/dist/icons/<category>/<name>.js`. Never guess an icon name. Any
 other icon set works with the components too.

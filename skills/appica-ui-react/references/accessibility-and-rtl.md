@@ -3,7 +3,7 @@
 The components implement the WAI-ARIA patterns through Base UI: keyboard interaction, focus management and
 ARIA wiring are done. What follows is the part that stays with the code you write around them.
 
-Full text: `https://appica.dev/ui/docs/react/accessibility.md`, `animation.md` and `rtl.md` in the same folder.
+Full text: `https://appica.dev/ui/docs/accessibility.md`, `animation.md` and `rtl.md` in the same folder.
 
 ## Contents
 

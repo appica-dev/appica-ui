@@ -1,6 +1,7 @@
-packages:
-  - 'packages/*'
-  - 'playgrounds/*'
 allowBuilds:
   esbuild: true
 engineStrict: true
+peerDependencyRules:
+  allowedVersions:
+    # Its peer range stops at Rollup 4. The build output is the same on 5.
+    rollup-plugin-esbuild>rollup: '5'

@@ -1,7 +1,7 @@
 # Composition
 
 How to make a component render as something else, make a link look like a button, and reach the elements
-around a popup. Full text: `https://appica.dev/ui/docs/react/composition.md`.
+around a popup. Full text: `https://appica.dev/ui/docs/composition.md`.
 
 ## Contents
 

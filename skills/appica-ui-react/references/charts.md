@@ -42,7 +42,7 @@ Once the user has agreed to Recharts:
 
 1. Install `recharts` and `react-is`, with `react-is` at the same version as `react`. Recharts needs the 2 to
    match.
-2. Fetch `https://appica.dev/ui/components/react/charts.md` and save the chart layer it contains as
+2. Fetch `https://appica.dev/ui/components/charts.md` and save the chart layer it contains as
    `components/chart.tsx`. Recipes import it as `@/components/chart`. It exports `Chart` (the frame),
    `ChartTooltip`, `ChartLegend`, `useChartMotion`, `chartColors` and `chartMarks`.
 
@@ -52,18 +52,18 @@ Fetch the page for the chart you need and adapt 1 of its examples. Each is a com
 
 | Chart | Page |
 | --- | --- |
-| The chart layer, colors, tooltip, motion, states | `https://appica.dev/ui/components/react/charts.md` |
-| Area: gradient, stacked, comparison, forecast band, step | `https://appica.dev/ui/components/react/area-chart.md` |
-| Line: multiple, dots, reference line, legend toggles | `https://appica.dev/ui/components/react/line-chart.md` |
-| Bar: stacked, grouped, horizontal ranking, diverging | `https://appica.dev/ui/components/react/bar-chart.md` |
-| Pie: donut with a total, half donut, legend | `https://appica.dev/ui/components/react/pie-chart.md` |
-| Radial: gauge, progress rings | `https://appica.dev/ui/components/react/radial-chart.md` |
-| Radar | `https://appica.dev/ui/components/react/radar-chart.md` |
-| Scatter and bubble | `https://appica.dev/ui/components/react/scatter-chart.md` |
-| Funnel | `https://appica.dev/ui/components/react/funnel-chart.md` |
-| Sankey | `https://appica.dev/ui/components/react/sankey-chart.md` |
-| Treemap | `https://appica.dev/ui/components/react/treemap.md` |
-| Heatmap: cohort table, calendar grid. No chart library | `https://appica.dev/ui/components/react/heatmap.md` |
+| The chart layer, colors, tooltip, motion, states | `https://appica.dev/ui/components/charts.md` |
+| Area: gradient, stacked, comparison, forecast band, step | `https://appica.dev/ui/components/area-chart.md` |
+| Line: multiple, dots, reference line, legend toggles | `https://appica.dev/ui/components/line-chart.md` |
+| Bar: stacked, grouped, horizontal ranking, diverging | `https://appica.dev/ui/components/bar-chart.md` |
+| Pie: donut with a total, half donut, legend | `https://appica.dev/ui/components/pie-chart.md` |
+| Radial: gauge, progress rings | `https://appica.dev/ui/components/radial-chart.md` |
+| Radar | `https://appica.dev/ui/components/radar-chart.md` |
+| Scatter and bubble | `https://appica.dev/ui/components/scatter-chart.md` |
+| Funnel | `https://appica.dev/ui/components/funnel-chart.md` |
+| Sankey | `https://appica.dev/ui/components/sankey-chart.md` |
+| Treemap | `https://appica.dev/ui/components/treemap.md` |
+| Heatmap: cohort table, calendar grid. No chart library | `https://appica.dev/ui/components/heatmap.md` |
 
 2 measures on different scales are 2 charts, never 2 y axes.
 

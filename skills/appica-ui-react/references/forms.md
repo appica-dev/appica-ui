@@ -1,7 +1,7 @@
 # Forms
 
 `Field` pairs 1 control with its label, description and error, and wires the accessibility relationships.
-`Form` coordinates the fields and shows server errors. Full text: `https://appica.dev/ui/docs/react/forms.md`.
+`Form` coordinates the fields and shows server errors. Full text: `https://appica.dev/ui/docs/forms.md`.
 
 ## Contents
 
@@ -122,6 +122,10 @@ const PLANS = { free: 'Free', pro: 'Pro' }
 ```
 
 - **A `Select` with a `startSlot` needs `alignItemWithTrigger={false}`**, or the popup opens off position.
+- **A password is a `PasswordField`**, never an `Input` with a toggle of your own. It hides the value again when
+  the form is submitted. Set `autoComplete="new-password"` on sign-up and change-password forms, and keep
+  `toggleAriaLabel` the same in both states: the pressed state is what gets announced.
+- **`Listbox` does not submit with a form.** Use `Select`, a `RadioGroup` or a `CheckboxGroup` there.
 - **A shake on invalid** is 1 class on the control: `className="data-invalid:motion-safe:animate-shake"`.
 
 ## Groups

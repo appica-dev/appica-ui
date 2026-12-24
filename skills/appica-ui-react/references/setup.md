@@ -4,7 +4,7 @@ Appica UI is 1 npm package. Setting it up takes 3 steps: install it, point the p
 add the theme provider. Run `scripts/check.mjs` after each step. It verifies the step and prints the exact line
 to add when something is missing.
 
-Full text: `https://appica.dev/ui/docs/react/installation.md`.
+Full text: `https://appica.dev/ui/docs/installation.md`.
 
 ## Contents
 

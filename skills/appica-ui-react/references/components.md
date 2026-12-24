@@ -1,12 +1,12 @@
 # Appica UI component catalog
 
-Covers `@appica/ui-react` 1.6.0. Every public entry point, grouped by job.
+Covers `@appica/ui-react` 1.7.0. Every public entry point, grouped by job.
 
 - **Import** from `@appica/ui-react/<Import>`, 1 entry point per import statement.
 - **Exports** is generated from the package, so a name missing from it does not exist. The parts resemble
   shadcn/ui's but are not the same set: `Card` has no `CardContent`, `Select` has no `SelectLabel`, and
   `AlertDialog` has no `AlertDialogAction`.
-- **Docs** for a component are at `https://appica.dev/ui/components/react/<Import>.md`. A row says so when its
+- **Docs** for a component are at `https://appica.dev/ui/components/<Import>.md`. A row says so when its
   docs live on another page.
 - A project on another version has a different list. `scripts/check.mjs` prints what differs.
 
@@ -48,12 +48,14 @@ Covers `@appica/ui-react` 1.6.0. Every public entry point, grouped by job.
 | `fieldset` | Fieldset, FieldsetLegend | Groups fields under a legend. Docs: the `field` page. |
 | `form` | Form | A form that validates its fields on submit and shows server errors per field. |
 | `input` | Input, inputVariants | A single-line text field, with icons and an optional clear button. |
+| `listbox` | Listbox, ListboxLabel, ListboxList, ListboxGroup, ListboxGroupLabel, ListboxItem | A list of options that is always visible, for 1 value or several. Does not submit with a form. |
 | `number-field` | NumberField | A number input with stepper buttons. |
 | `otp-field` | OTPField, OTPFieldInput, OTPFieldSeparator | A row of boxes for a one-time code. |
+| `password-field` | PasswordField | A password input with a button to reveal it. Never build one from `input` and a button. |
 | `radio` | Radio | 1 option of a radio group. |
 | `radio-group` | RadioGroup | The group that holds radios and their value. Docs: the `radio` page. |
 | `rating` | Rating | A score input made of stars or any icon, fractions supported. |
-| `select` | Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectGroupLabel, SelectItem, SelectSeparator | A trigger that opens a list of fixed options, for 1 value or several. No typing. |
+| `select` | Select, SelectFilterProvider, SelectTrigger, SelectValue, SelectContent, SelectInput, SelectEmpty, SelectList, SelectGroup, SelectGroupLabel, SelectItem, SelectSeparator | A trigger that opens a list of fixed options, for 1 value or several. Wrap it in `SelectFilterProvider` to filter the list by typing. |
 | `slider` | Slider | A draggable control for a number or a range. |
 | `switch` | Switch | A setting that turns on or off at once. |
 | `textarea` | Textarea | A multi-line text field. |
@@ -80,7 +82,7 @@ Covers `@appica/ui-react` 1.6.0. Every public entry point, grouped by job.
 | `timeline` | Timeline, TimelineItem, TimelineIndicator, TimelineContent, TimelineTitle, TimelineDescription, TimelineTime | Events or steps along a line, vertical or horizontal: an activity feed, an order tracker, numbered steps. |
 
 Sorting, filtering, selection and pagination are not a component. They are `table` wired to TanStack Table by
-the Data Table recipe: `https://appica.dev/ui/components/react/data-table.md`.
+the Data Table recipe: `https://appica.dev/ui/components/data-table.md`.
 
 A chart larger than a sparkline is not a component either. It is a Recharts recipe, and opt-in: read
 [charts.md](charts.md) before suggesting or building one.
@@ -148,8 +150,8 @@ A chart larger than a sparkline is not a component either. It is a Recharts reci
 
 ## Providers and hooks
 
-Docs for these are at `https://appica.dev/ui/docs/react/<last segment>.md`, for example
-`https://appica.dev/ui/docs/react/use-theme.md`.
+Docs for these are at `https://appica.dev/ui/docs/<last segment>.md`, for example
+`https://appica.dev/ui/docs/use-theme.md`.
 
 | Import | Exports | Use it for |
 | --- | --- | --- |
@@ -171,7 +173,9 @@ Docs for these are at `https://appica.dev/ui/docs/react/<last segment>.md`, for 
 | a modal, a popup window | `dialog` |
 | "are you sure?", a destructive confirmation | `alert-dialog` |
 | a side panel, sheet, bottom sheet, filter drawer, mobile menu | `drawer` |
-| a dropdown that sets a form value | `select` for a short fixed list, `combobox` when the list needs filtering or several picks |
+| a dropdown that sets a form value | `select` for a fixed list, inside `SelectFilterProvider` when it's long enough to filter. `combobox` when the field itself is the text input, or picks show as chips |
+| a list of options that stays on the page, a picker panel | `listbox` |
+| a password, with or without a show button | `password-field` |
 | a search box with suggestions, free text allowed | `autocomplete` |
 | a dropdown of actions, a user menu, a "more" menu | `dropdown-menu` |
 | a right-click menu | `context-menu` |
@@ -208,6 +212,8 @@ No entry point has these names. Importing one fails.
 | `resizable` | `splitter` |
 | `sonner`, `toaster`, `notification` | `toast` |
 | `input-otp` | `otp-field` |
+| `password-input` | `password-field` |
+| `command-list`, `multi-select` | `listbox` when it is always visible, a multiple `select` when it opens from a trigger |
 | `segmented-control` | `toggle-group` |
 | `data-table` | `table` with the Data Table recipe |
 | `icons`, `icon` | the separate `@appica/icons-react` package |

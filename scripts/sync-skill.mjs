@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Keeps skills/appica-ui-react in step with packages/react, so the published skill can
+ * Keeps skills/appica-ui-react in step with the library, so the published skill can
  * never describe a different library than the one being released.
  *
  * Generated: the version stamps, the rules block in SKILL.md (a verbatim copy of
@@ -14,12 +14,11 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const PACKAGE_DIR = join(ROOT, 'packages', 'react')
 const SKILL_DIR = join(ROOT, 'skills', 'appica-ui-react')
 
 const HELP = `Usage: node scripts/sync-skill.mjs [--check]
 
-Sync skills/appica-ui-react with packages/react.
+Sync skills/appica-ui-react with the library.
 
 Options:
   --check  Write nothing. Exit 1 if a file is stale or the catalog has a problem.
@@ -39,7 +38,7 @@ if (unknown) {
 const check = args.includes('--check')
 
 const read = (file) => readFileSync(file, 'utf8')
-const pkg = JSON.parse(read(join(PACKAGE_DIR, 'package.json')))
+const pkg = JSON.parse(read(join(ROOT, 'package.json')))
 const problems = []
 
 /** Public entry points: the exports map without the root, the stylesheets and package.json. */
@@ -72,13 +71,13 @@ function exportsOf(subpath) {
       names.push(match[1])
   }
   const types = pkg.exports[`./${subpath}`].types
-  visit(join(PACKAGE_DIR, types.replace(/^\.\/dist\//, 'src/').replace(/\.d\.ts$/, '')))
+  visit(join(ROOT, types.replace(/^\.\/dist\//, 'src/').replace(/\.d\.ts$/, '')))
   return [...new Set(names)]
 }
 
 // ── SKILL.md: version stamps and the rules block ───────────────────────────
 
-const rules = read(join(PACKAGE_DIR, 'agent-rules.md'))
+const rules = read(join(ROOT, 'agent-rules.md'))
   // The leading comment is a note to the library's maintainers, not part of the rules.
   .replace(/^<!--[\s\S]*?-->\s*/, '')
   .trim()

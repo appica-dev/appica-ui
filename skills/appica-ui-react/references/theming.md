@@ -4,7 +4,7 @@ Appica UI is themed through CSS custom properties. There is no theme object and 
 redefine a few variables after the stylesheet import and every component follows. Never copy a component into
 the project to change its look.
 
-Full text: `https://appica.dev/ui/docs/react/theming.md`, `colors.md`, `fonts.md` and `dark-mode.md` in the same
+Full text: `https://appica.dev/ui/docs/theming.md`, `colors.md`, `fonts.md` and `dark-mode.md` in the same
 folder.
 
 ## Contents
@@ -89,7 +89,7 @@ in whatever format it was given and nothing has to be converted:
   outline buttons and spinners can drop under 3:1 in dark mode. Tell the user, and offer a lighter `--primary`
   for `.dark` (its own block, same recipe). Changing the brand color per theme is their call.
 - `secondary` follows a different recipe: its base fill is a lighter step, and the picked color is
-  `--secondary-emphasis`. Copy the worked example from `https://appica.dev/ui/docs/react/theming.md`. The
+  `--secondary-emphasis`. Copy the worked example from `https://appica.dev/ui/docs/theming.md`. The
   status families (`error`, `success`, `warning`, `info`) are not brand colors: a re-seeded error red stops
   reading as an error.
 
