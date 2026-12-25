@@ -1,6 +1,6 @@
 {
   "name": "@appica/ui-react",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "React UI library with 75+ accessible, themeable components, built on Base UI and Tailwind CSS",
   "license": "MIT",
   "author": "Appica UI",

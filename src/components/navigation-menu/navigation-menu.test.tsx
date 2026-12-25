@@ -9,6 +9,7 @@ import {
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
+  NavigationMenuPositioner,
   NavigationMenuTrigger,
 } from './navigation-menu'
 
@@ -240,6 +241,62 @@ describe('NavigationMenu', () => {
     expect(baseElement.querySelector('[data-slot="navigation-menu-popup"]')).toBeNull()
     expect(screen.queryByRole('link', { name: 'Product One' })).toBeNull()
   })
+
+  it('slides the popup only on a move between items, never as it opens', async () => {
+    const user = setupUser()
+    const { baseElement } = render(<BasicNav />)
+    await user.click(screen.getByRole('button', { name: /Products/ }))
+    await screen.findByRole('link', { name: 'Product One' })
+    const positioner = baseElement.querySelector('[data-slot="navigation-menu-positioner"]') as HTMLElement
+    const classes = positioner.className.split(' ')
+    expect(classes).toContain('transition-none')
+    expect(classes.filter((name) => name.endsWith('transition-[top,left,right,bottom]'))).toEqual([
+      'has-data-activation-direction:motion-safe:transition-[top,left,right,bottom]',
+    ])
+    expect(positioner.querySelector('[data-activation-direction]')).toBeNull()
+  })
+
+  it('marks the content with the direction once another item opens', async () => {
+    const user = setupUser()
+    const { baseElement } = render(<BasicNav />)
+    const products = screen.getByRole('button', { name: /Products/ })
+    const company = screen.getByRole('button', { name: /Company/ })
+    // jsdom has no layout, and Base UI compares the triggers' rects to get the direction.
+    products.getBoundingClientRect = () => new DOMRect(0, 0, 100, 40)
+    company.getBoundingClientRect = () => new DOMRect(120, 0, 100, 40)
+    await user.click(products)
+    await screen.findByRole('link', { name: 'Product One' })
+    await user.hover(company)
+    await screen.findByRole('link', { name: 'About' })
+    const positioner = baseElement.querySelector('[data-slot="navigation-menu-positioner"]') as HTMLElement
+    expect(positioner.querySelector('[data-activation-direction="right"]')).not.toBeNull()
+  })
+
+  it.each(['absolute', 'fixed'] as const)(
+    'positions the popup as %s through positionMethod',
+    async (positionMethod) => {
+      const user = setupUser()
+      const { baseElement } = render(
+        <NavigationMenu viewport={false} aria-label="Main">
+          <NavigationMenuList>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <NavigationMenuLink href="/p/one">Product One</NavigationMenuLink>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+          </NavigationMenuList>
+          <NavigationMenuPositioner positionMethod={positionMethod} />
+        </NavigationMenu>,
+      )
+      await user.click(screen.getByRole('button', { name: /Products/ }))
+      await screen.findByRole('link', { name: 'Product One' })
+      const positioner = baseElement.querySelector('[data-slot="navigation-menu-positioner"]') as HTMLElement
+      // Base UI renders every popup as fixed and transparent until it has a position.
+      await waitFor(() => expect(positioner.style.opacity).not.toBe('0'))
+      expect(positioner.style.position).toBe(positionMethod)
+    },
+  )
 
   it('opens the popup to inline-end when orientation is vertical', async () => {
     const user = setupUser()

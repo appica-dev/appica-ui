@@ -5,7 +5,7 @@ license: MIT
 compatibility: For React 19 projects. The bundled check script needs Node.js 18 or later.
 metadata:
   author: appica
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # Appica UI
@@ -60,7 +60,7 @@ Without a shell, cover steps 1 and 5 with the checklist at the end.
 
 ## Rules
 
-These hold for every change. They are the rules of `@appica/ui-react` 1.7.0, copied from the package. The copy
+These hold for every change. They are the rules of `@appica/ui-react` 1.7.1, copied from the package. The copy
 in the project, `node_modules/@appica/ui-react/agent-rules.md`, describes the installed version and wins where
 the 2 differ.
 

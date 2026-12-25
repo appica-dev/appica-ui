@@ -268,7 +268,7 @@ const POPUP_RADIUS: Record<NavigationMenuSize, string> = {
 
 type PositionerPicks = Pick<
   React.ComponentProps<typeof BaseNavigationMenu.Positioner>,
-  'side' | 'sideOffset' | 'align' | 'alignOffset' | 'collisionPadding' | 'collisionAvoidance'
+  'side' | 'sideOffset' | 'align' | 'alignOffset' | 'positionMethod' | 'collisionPadding' | 'collisionAvoidance'
 >
 type PortalPicks = Pick<React.ComponentProps<typeof BaseNavigationMenu.Portal>, 'container'>
 
@@ -283,6 +283,7 @@ function NavigationMenuPositioner({
   sideOffset = 6,
   align = 'start',
   alignOffset,
+  positionMethod,
   collisionPadding,
   collisionAvoidance = { side: 'none' },
   container,
@@ -309,13 +310,17 @@ function NavigationMenuPositioner({
         sideOffset={sideOffset}
         align={align}
         alignOffset={alignOffset}
+        positionMethod={positionMethod}
         collisionPadding={collisionPadding}
         collisionAvoidance={collisionAvoidance}
         className={cn(
           'isolate z-50',
           morph && [
             'h-(--positioner-height) w-(--positioner-width) max-w-(--available-width)',
-            'motion-safe:transition-[top,left,right,bottom] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]',
+            // Only a move between items slides. Base UI corrects the first position inside a
+            // `container`, and a transition there would fly the popup in from down the page.
+            'transition-none motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]',
+            'has-data-activation-direction:motion-safe:transition-[top,left,right,bottom]',
             'data-instant:motion-safe:transition-none',
           ],
         )}

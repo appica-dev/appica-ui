@@ -1,6 +1,6 @@
 # Appica UI component catalog
 
-Covers `@appica/ui-react` 1.7.0. Every public entry point, grouped by job.
+Covers `@appica/ui-react` 1.7.1. Every public entry point, grouped by job.
 
 - **Import** from `@appica/ui-react/<Import>`, 1 entry point per import statement.
 - **Exports** is generated from the package, so a name missing from it does not exist. The parts resemble

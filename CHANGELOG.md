@@ -7,6 +7,10 @@ version alongside the package.
 
 The library follows [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.7.1 - 2026-12-25
+
+Navigation Menu popups rendered into a `container` open in place on a scrolled page, and `NavigationMenuPositioner` accepts `positionMethod`.
+
 ## 1.7.0 - 2026-12-24
 
 New Password Field and Listbox components, a Select that filters as you type, and Motion 15.
